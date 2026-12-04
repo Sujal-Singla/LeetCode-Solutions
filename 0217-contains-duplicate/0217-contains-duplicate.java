@@ -1,11 +1,12 @@
-import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 
 class Solution {
     public boolean containsDuplicate(int[] nums) {
-        Arrays.sort(nums); // O(n log n)
+        Set<Integer> seen = new HashSet<>();
         
-        for (int i = 1; i < nums.length; i++) { // O(n)
-            if (nums[i] == nums[i - 1]) {
+        for (int num : nums) { // O(n)
+            if (!seen.add(num)) { // O(1) average lookup + insert
                 return true;
             }
         }
