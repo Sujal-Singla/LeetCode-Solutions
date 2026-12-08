@@ -10,6 +10,7 @@
 | [0169-majority-element](https://github.com/Sujal-Singla/LeetCode-Solutions/tree/master/0169-majority-element) |
 | [0217-contains-duplicate](https://github.com/Sujal-Singla/LeetCode-Solutions/tree/master/0217-contains-duplicate) |
 | [0268-missing-number](https://github.com/Sujal-Singla/LeetCode-Solutions/tree/master/0268-missing-number) |
+| [0283-move-zeroes](https://github.com/Sujal-Singla/LeetCode-Solutions/tree/master/0283-move-zeroes) |
 | [0724-find-pivot-index](https://github.com/Sujal-Singla/LeetCode-Solutions/tree/master/0724-find-pivot-index) |
 ## Divide and Conquer
 |  |
@@ -50,6 +51,7 @@
 |  |
 | ------- |
 | [0088-merge-sorted-array](https://github.com/Sujal-Singla/LeetCode-Solutions/tree/master/0088-merge-sorted-array) |
+| [0283-move-zeroes](https://github.com/Sujal-Singla/LeetCode-Solutions/tree/master/0283-move-zeroes) |
 ## Math
 |  |
 | ------- |
