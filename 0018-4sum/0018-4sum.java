@@ -1,24 +1,41 @@
-class Solution{
-    public List<List<Integer>> fourSum(int[] nums, int target){
+import java.util.*;
+
+class Solution {
+    public List<List<Integer>> fourSum(int[] nums, int target) {
+        List<List<Integer>> result = new ArrayList<>();
         int n = nums.length;
-        Set<List<Integer>> result = new HashSet<>();
+        if (n < 4) return result;
 
-        for(int i = 0; i<n; i++){
-            for(int j = i+1; j<n; j++){
-                Set<Long> seen = new HashSet<>();
-                for(int k = j+1; k<n; k++){
-                    long sum = (long)nums[i] + nums[j] + nums[k];
-                    long fourth = (long) target - sum;
+        Arrays.sort(nums); // Step 1: Sort the array
 
-                    if(seen.contains(fourth)){
-                        List<Integer> quad = Arrays.asList(nums[i], nums[j], nums[k], (int)fourth);
-                        Collections.sort(quad);
-                        result.add(quad);
+        for (int i = 0; i < n - 3; i++) {
+            if (i > 0 && nums[i] == nums[i - 1]) continue; // Duplicate 'i' skip
+
+            for (int j = i + 1; j < n - 2; j++) {
+                if (j > i + 1 && nums[j] == nums[j - 1]) continue; // Duplicate 'j' skip
+
+                int left = j + 1;
+                int right = n - 1;
+
+                while (left < right) {
+                    long sum = (long) nums[i] + nums[j] + nums[left] + nums[right];
+
+                    if (sum == target) {
+                        result.add(Arrays.asList(nums[i], nums[j], nums[left], nums[right]));
+                        left++;
+                        right--;
+
+                        // Duplicate 'left' aur 'right' skip karo
+                        while (left < right && nums[left] == nums[left - 1]) left++;
+                        while (left < right && nums[right] == nums[right + 1]) right--;
+                    } else if (sum < target) {
+                        left++;
+                    } else {
+                        right--;
                     }
-                    seen.add((long) nums[k]);
                 }
             }
         }
-        return new ArrayList<>(result);
+        return result;
     }
 }
